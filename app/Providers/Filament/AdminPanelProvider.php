@@ -4,6 +4,7 @@ namespace App\Providers\Filament;
 
 use Filament\Http\Middleware\Authenticate;
 use BezhanSalleh\FilamentShield\FilamentShieldPlugin;
+use LaraZeus\SpatieTranslatable\SpatieTranslatablePlugin;
 use Filament\Http\Middleware\AuthenticateSession;
 use Filament\Http\Middleware\DisableBladeIconComponents;
 use Filament\Http\Middleware\DispatchServingFilamentEvent;
@@ -28,6 +29,7 @@ class AdminPanelProvider extends PanelProvider
             ->default()
             ->id('admin')
             ->path('admin')
+            ->brandName('TEXO Admin')
             ->login()
             ->colors([
                 'primary' => Color::Amber,
@@ -55,6 +57,9 @@ class AdminPanelProvider extends PanelProvider
             ])
             ->plugins([
                 FilamentShieldPlugin::make(),
+                // Hỗ trợ chỉnh sửa nội dung song ngữ VI/EN (chuyển locale bằng LocaleSwitcher)
+                SpatieTranslatablePlugin::make()
+                    ->defaultLocales(['vi', 'en']),
             ])
             ->authMiddleware([
                 Authenticate::class,

@@ -71,7 +71,9 @@ return [
     'super_admin' => [
         'enabled' => true,
         'name' => 'super_admin',
-        'define_via_gate' => false,
+        // Bật gate: super_admin có toàn quyền tuyệt đối qua Gate::before,
+        // không cần gán từng permission (đúng yêu cầu "Super Admin toàn quyền").
+        'define_via_gate' => true,
         'intercept_gate' => 'before',
     ],
 
