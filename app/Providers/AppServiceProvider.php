@@ -2,6 +2,7 @@
 
 namespace App\Providers;
 
+use Illuminate\Support\Facades\URL;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -19,6 +20,9 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        //
+        // Ép HTTPS ở môi trường production (mọi URL sinh ra dùng https)
+        if ($this->app->environment('production')) {
+            URL::forceScheme('https');
+        }
     }
 }

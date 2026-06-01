@@ -2,22 +2,30 @@
 
 namespace Database\Seeders;
 
-use App\Models\User;
-// use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
 class DatabaseSeeder extends Seeder
 {
     /**
-     * Seed the application's database.
+     * Seed toàn bộ dữ liệu mẫu cho website TEXO.
      */
     public function run(): void
     {
-        // User::factory(10)->create();
+        $this->call([
+            // Cấu hình & nội dung
+            SettingsSeeder::class,
+            PageSeeder::class,
+            ServiceSeeder::class,
+            ProjectSeeder::class,
+            PostSeeder::class,
+            CertificateSeeder::class,
+            TestimonialSeeder::class,
+            StatisticSeeder::class,
+            MenuSeeder::class,        // chạy sau ServiceSeeder (tạo menu con)
 
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
+            // Tài khoản & phân quyền
+            AdminUserSeeder::class,
+            RolesAndPermissionsSeeder::class,
         ]);
     }
 }

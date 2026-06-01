@@ -42,6 +42,13 @@ class RolesAndPermissionsSeeder extends Seeder
         })->values();
         $seo->syncPermissions($seoPerms);
 
+        // Đảm bảo có vai trò super_admin và gán cho tài khoản admin mặc định
+        Role::firstOrCreate(['name' => 'super_admin', 'guard_name' => $guard]);
+        $admin = \App\Models\User::where('email', 'admin@texo.com.vn')->first();
+        if ($admin && ! $admin->hasRole('super_admin')) {
+            $admin->assignRole('super_admin');
+        }
+
         $this->command->info("editor       -> {$editorPerms->count()} permissions");
         $this->command->info("seo_manager  -> {$seoPerms->count()} permissions");
         $this->command->info('Roles: ' . Role::pluck('name')->implode(', '));
